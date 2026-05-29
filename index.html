@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>おうち英語スターター｜今日はこれだけ！</title>
+  <meta name="description" content="小学生向けの家庭英語スタータープラン。今日やること、使う教材、進め方が一目でわかります。名前・地域・家庭事情は載せていません。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff8ee;
+      --card: #ffffff;
+      --ink: #2c2545;
+      --muted: #6a6280;
+      --sky: #38c0ff;
+      --sky-soft: #d6f1ff;
+      --sun: #ffd23f;
+      --sun-soft: #fff0bf;
+      --coral: #ff6f61;
+      --coral-soft: #ffe0db;
+      --leaf: #36ce92;
+      --leaf-soft: #d7f6e9;
+      --grape: #8257e6;
+      --grape-soft: #ece2ff;
+      --line: #ece4d6;
+      --r-xl: 30px;
+      --r-lg: 22px;
+      --r-md: 16px;
+      --font-display: "Fredoka", "M PLUS Rounded 1c", system-ui, sans-serif;
+      --font-body: "M PLUS Rounded 1c", "Fredoka", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background:
+        radial-gradient(120% 80% at 100% 0%, var(--sky-soft) 0%, transparent 45%),
+        radial-gradient(120% 90% at 0% 0%, var(--sun-soft) 0%, transparent 40%),
+        linear-gradient(180deg, #fffdf8 0%, var(--paper) 60%, #fdeede 100%);
+      background-attachment: fixed;
+    }
+
+    /* floating sky decorations */
+    .deco {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .deco span {
+      position: absolute;
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      filter: drop-shadow(0 6px 0 rgba(44, 37, 69, 0.08));
+      animation: bob 7s ease-in-out infinite;
+      opacity: 0.92;
+    }
+    .deco span:nth-child(1) { top: 12%; left: 6%; animation-delay: 0s; }
+    .deco span:nth-child(2) { top: 22%; right: 8%; animation-delay: .6s; }
+    .deco span:nth-child(3) { top: 54%; left: 3%; animation-delay: 1.2s; }
+    .deco span:nth-child(4) { top: 68%; right: 5%; animation-delay: .3s; }
+    .deco span:nth-child(5) { top: 84%; left: 12%; animation-delay: 1.6s; }
+    .deco span:nth-child(6) { top: 40%; right: 14%; animation-delay: .9s; }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-16px) rotate(5deg); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 28px, 1080px);
+      margin: 0 auto;
+      padding: 26px 0 72px;
+    }
+
+    /* shared playful card look */
+    .pop {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: var(--r-xl);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .reveal { opacity: 0; transform: translateY(22px); animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    h1, h2, h3 { margin: 0; line-height: 1.18; font-family: var(--font-display); font-weight: 700; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transform: rotate(-2deg);
+    }
+
+    /* HERO */
+    .hero { position: relative; padding: 34px 32px 30px; overflow: hidden; }
+    .hero > * { position: relative; z-index: 1; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      right: -60px; top: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, var(--sun) 0%, var(--sun) 38%, transparent 60%);
+      opacity: .5;
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 4.2rem);
+      letter-spacing: -.02em;
+      margin: 14px 0 6px;
+    }
+    .hero h1 .hl {
+      background: linear-gradient(180deg, transparent 58%, var(--sun) 58%, var(--sun) 92%, transparent 92%);
+      padding: 0 .1em;
+    }
+    .hero .lead { max-width: 640px; color: var(--muted); font-size: 1.08rem; margin: 8px 0 0; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+      margin-top: 24px;
+    }
+    .field { display: grid; gap: 8px; }
+    .field > span { font-weight: 800; font-size: .9rem; }
+
+    .seg { display: inline-flex; background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; padding: 4px; gap: 4px; }
+    .seg button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: .98rem;
+      color: var(--ink);
+      padding: 9px 18px;
+      border-radius: 999px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .seg button[aria-pressed="true"] { background: var(--sky); box-shadow: 0 3px 0 rgba(44,37,69,.25); }
+    .seg button:active { transform: scale(.95); }
+
+    select {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    /* today highlight card */
+    .today {
+      margin-top: 26px;
+      background: linear-gradient(180deg, #fff 0%, var(--sky-soft) 100%);
+      border: 3px solid var(--ink);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      box-shadow: 8px 8px 0 var(--sky);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--coral);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: .9rem;
+    }
+    .today h2 { font-size: clamp(1.4rem, 3.4vw, 2.1rem); margin: 12px 0 6px; }
+    .today .plan { font-size: 1.12rem; font-weight: 700; margin: 0; }
+    .minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .mini { background: #fff; border: 2.5px solid var(--ink); border-radius: var(--r-md); padding: 12px 14px; }
+    .mini b { display: block; font-size: .78rem; color: var(--muted); font-weight: 800; margin-bottom: 2px; }
+    .mini span { font-weight: 700; }
+
+    /* section headings */
+    .sec { margin-top: 40px; }
+    .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .sec-head .ico {
+      width: 48px; height: 48px;
+      display: grid; place-items: center;
+      font-size: 1.5rem;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      background: var(--sun);
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(-3deg);
+    }
+    .sec-head h2 { font-size: clamp(1.3rem, 3vw, 1.9rem); }
+
+    /* STEPS */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .step {
+      text-align: left;
+      cursor: pointer;
+      border: 3px solid var(--ink);
+      border-radius: var(--r-md);
+      background: #fff;
+      padding: 14px;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+    .step:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+    .step:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+    .step .n {
+      width: 30px; height: 30px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--grape); color: #fff;
+      font-family: var(--font-display); font-weight: 700; margin-bottom: 8px;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .step .en { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+    .step .jp { font-size: .82rem; color: var(--muted); }
+    .step .desc { font-size: .82rem; margin-top: 8px; color: var(--ink); }
+    .step.done { background: var(--leaf-soft); }
+    .step.done .n { background: var(--leaf); color: var(--ink); transform: scale(1.12); }
+    .step.done .n::after { content: "✓"; }
+    .step.done .n .num { display: none; }
+
+    .reward {
+      margin-top: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+      justify-content: space-between;
+      background: var(--sun-soft);
+      border: 3px solid var(--ink);
+      border-radius: var(--r-lg);
+      padding: 16px 20px;
+      box-shadow: 6px 6px 0 var(--sun);
+    }
+    .stars { display: flex; gap: 6px; font-size: 1.6rem; }
+    .stars .slot { filter: grayscale(1); opacity: .35; transition: transform .3s ease, filter .3s ease, opacity .3s ease; }
+    .stars .slot.on { filter: none; opacity: 1; transform: scale(1.1); }
+    .reward .txt { font-weight: 800; }
+    .reward .txt b { font-family: var(--font-display); font-size: 1.5rem; color: #d8473a; }
+    .stamp-btn {
+      border: 3px solid var(--ink);
+      background: var(--coral);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .stamp-btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+    .stamp-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+    .cheer { font-family: var(--font-display); font-weight: 700; color: #138a5b; min-height: 1.4em; margin: 10px 0 0; }
+
+    /* GRID CARDS */
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .tile { padding: 22px; }
+    .tile h3 { font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    .tile .sub { font-weight: 800; font-size: .85rem; color: var(--muted); margin: 14px 0 8px; }
+    .tile.sun { box-shadow: 8px 8px 0 var(--sun); }
+    .tile.sky { box-shadow: 8px 8px 0 var(--sky); }
+    .tile.leaf { box-shadow: 8px 8px 0 var(--leaf); }
+    .tile.coral { box-shadow: 8px 8px 0 var(--coral); background: var(--coral-soft); }
+    .tile.grape { box-shadow: 8px 8px 0 var(--grape); }
+    .tile:hover { transform: translate(-2px,-2px); }
+    .tile { transition: transform .15s ease; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex; align-items: center;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+    .chip.y { background: var(--sun-soft); }
+    .chip.b { background: var(--sky-soft); }
+    .chip.g { background: var(--leaf-soft); }
+
+    .note { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+
+    ul.clean { list-style: none; padding: 0; margin: 6px 0 0; }
+    ul.clean li { padding-left: 30px; position: relative; margin: 9px 0; }
+    ul.clean li::before {
+      content: "★"; position: absolute; left: 0; top: 0; color: var(--sun); font-size: 1.1rem;
+      -webkit-text-stroke: 1px var(--ink);
+    }
+    ul.no li::before { content: "✕"; color: var(--coral); -webkit-text-stroke: 0; font-weight: 900; }
+    ul.clean li code, .desc code, .mini code {
+      background: var(--grape-soft); border: 1.5px solid var(--ink);
+      border-radius: 7px; padding: 1px 7px; font-weight: 700; font-size: .9em;
+    }
+    ul.clean li b { font-family: var(--font-display); }
+
+    /* schedule */
+    .sched { overflow-x: auto; border: 3px solid var(--ink); border-radius: var(--r-lg); background: #fff; box-shadow: 8px 8px 0 var(--grape); }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 13px 15px; text-align: left; border-bottom: 2px solid var(--line); vertical-align: top; }
+    th { font-family: var(--font-display); font-weight: 600; background: var(--grape-soft); }
+    th:first-child, td:first-child { font-family: var(--font-display); font-weight: 700; width: 56px; }
+    tr:last-child td { border-bottom: 0; }
+    tr.now td { background: var(--sun-soft); }
+    tr.now td:first-child { position: relative; }
+    tr.now td:first-child::after { content: " 今日"; color: var(--coral); font-size: .72rem; font-weight: 800; }
+
+    .foot { margin-top: 40px; text-align: center; color: var(--muted); font-size: .85rem; }
+    .foot .lock {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 999px;
+      padding: 8px 16px; font-weight: 700; color: var(--ink); box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* confetti */
+    .confetti { position: fixed; z-index: 5; pointer-events: none; font-size: 1.4rem; animation: pop-up 1s ease-out forwards; }
+    @keyframes pop-up {
+      0% { transform: translate(0,0) scale(.4) rotate(0); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--rot)); opacity: 0; }
+    }
+
+    @media (max-width: 860px) {
+      .grid, .grid.two { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .minis { grid-template-columns: 1fr; }
+      .hero { padding: 26px 20px; }
+    }
+    @media (max-width: 420px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sky span, .reveal, .confetti { animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deco" aria-hidden="true">
+    <span>☀️</span><span>🚀</span><span>🌈</span><span>🚆</span><span>⭐</span><span>☁️</span>
+  </div>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <header class="hero pop reveal">
+      <span class="badge">🌈 Child English Starter</span>
+      <h1>おうち英語、<br>今日は<span class="hl">これだけ！</span></h1>
+      <p class="lead">小学生むけの「家でできる英語スタート」プラン。きょうやること・つかうもの・やりかたが、開いてすぐ分かります。むずかしい勉強にしない。たのしく、すこしずつ。</p>
+
+      <div class="controls">
+        <div class="field">
+          <span>いまのフェーズ</span>
+          <div class="seg" role="group" aria-label="フェーズ選択">
+            <button id="phStart" aria-pressed="true">立ち上げ期</button>
+            <button id="phSteady" aria-pressed="false">定着期</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>曜日</span>
+          <select id="day" aria-label="曜日">
+            <option value="auto">今日の曜日</option>
+            <option value="1">月</option>
+            <option value="2">火</option>
+            <option value="3">水</option>
+            <option value="4">木</option>
+            <option value="5">金</option>
+            <option value="6">土</option>
+            <option value="0">日</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="today" aria-live="polite">
+        <span class="pill" id="phasePill">🌱 立ち上げ期</span>
+        <h2 id="todayTitle">今日やること</h2>
+        <p class="plan" id="todayPlan"></p>
+        <div class="minis">
+          <div class="mini"><b>⏱ じかん</b><span id="mTime">約20分</span></div>
+          <div class="mini"><b>🎒 つかうもの</b><span id="mMat">音声・動画・ORT</span></div>
+          <div class="mini"><b>🧑‍🍼 親の役わり</b><span id="mParent">音源を流して横に座る</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEPS -->
+    <section class="sec reveal" style="animation-delay:.08s">
+      <div class="sec-head">
+        <span class="ico" style="background:var(--leaf)">🎯</span>
+        <h2>今日のステップ（押してチェック！）</h2>
+      </div>
+      <div class="steps" id="steps">
+        <button class="step" data-i="0"><span class="n"><span class="num">1</span></span><div class="en">Listen</div><div class="jp">きく</div><p class="desc">まず音源を聞く。立ち上げ期はここが中心。</p></button>
+        <button class="step" data-i="1"><span class="n"><span class="num">2</span></span><div class="en">Point</div><div class="jp">ゆびでおう</div><p class="desc">親が文字を指で追う。見るだけでOK。</p></button>
+        <button class="step" data-i="2"><span class="n"><span class="num">3</span></span><div class="en">Together</div><div class="jp">いっしょに</div><p class="desc">音源に重ねて一緒に読む。親だけで読まない。</p></button>
+        <button class="step" data-i="3"><span class="n"><span class="num">4</span></span><div class="en">One line</div><div class="jp">1つよむ</div><p class="desc">慣れたら1語か1文だけ本人が読む。</p></button>
+        <button class="step" data-i="4"><span class="n"><span class="num">5</span></span><div class="en">Replay</div><div class="jp">もういちど</div><p class="desc">最後にもう一度音源を聞いて終わり。</p></button>
+      </div>
+
+      <div class="reward">
+        <div class="txt">今週のスタンプ <b id="stampCount">0</b> こ</div>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+        <button class="stamp-btn" id="stampBtn">⭐ 今日できた！</button>
+      </div>
+      <p class="cheer" id="cheer" aria-live="polite"></p>
+    </section>
+
+    <!-- MATERIALS -->
+    <section class="sec reveal" style="animation-delay:.12s">
+      <div class="sec-head">
+        <span class="ico" style="background:var(--sky)">🎒</span>
+        <h2>つかうもの</h2>
+      </div>
+      <div class="grid">
+        <article class="tile pop sun">
+          <h3>🔤 フォニックス</h3>
+          <p class="sub">アプリ（1つ）</p>
+          <div class="chips">
+            <span class="chip y">Teach Your Monster to Read</span>
+            <span class="chip y">Reading Eggs</span>
+          </div>
+          <p class="sub">紙（1つ）</p>
+          <div class="chips">
+            <span class="chip y">Jolly Phonics</span>
+            <span class="chip y">Oxford Phonics World 1</span>
+          </div>
+          <p class="note">順番: <code>s a t p i n</code> → CVC（cat, sun…）→ <code>sh ch th ck</code> → マジックe → よく出る語。</p>
+        </article>
+
+        <article class="tile pop sky">
+          <h3>📚 リーダー（音読の中心）</h3>
+          <div class="chips">
+            <span class="chip b">Oxford Reading Tree</span>
+            <span class="chip b">Oxford Reading Club</span>
+            <span class="chip b">Nat Geo Kids Readers</span>
+          </div>
+          <p class="sub">立ち上げ期の使い方</p>
+          <p class="note">Stage 1〜1+ を「聞いて指で追う」だけ。読ませない。物理の音声ペンは後でOK。</p>
+        </article>
+
+        <article class="tile pop leaf">
+          <h3>📺 どうが</h3>
+          <p class="sub">はじめの中心（やさしい）</p>
+          <div class="chips">
+            <span class="chip g">Super Simple Songs</span>
+            <span class="chip g">Alphablocks</span>
+            <span class="chip g">Numberblocks</span>
+            <span class="chip g">Gecko's Garage</span>
+          </div>
+          <p class="sub">好きを伸ばす（親の補助つき）</p>
+          <div class="chips">
+            <span class="chip g">SciShow Kids</span>
+            <span class="chip g">Nat Geo Kids</span>
+            <span class="chip g">BBC Earth</span>
+          </div>
+          <p class="note">生YouTubeに任せず、プレイリストで範囲を固定。寝る直前は画面より音声・絵本。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DO / DON'T -->
+    <section class="sec reveal" style="animation-delay:.16s">
+      <div class="sec-head">
+        <span class="ico" style="background:var(--coral)">🚦</span>
+        <h2>こまったら・やらないこと</h2>
+      </div>
+      <div class="grid two">
+        <article class="tile pop grape">
+          <h3>🛟 こまったら戻す</h3>
+          <ul class="clean">
+            <li><b>嫌がり度2が2週続いた:</b> 音読を2週休み、歌・動画・聞くだけに戻す。</li>
+            <li><b>すごく嫌がる日:</b> その日は中止。次回は短縮版か好きな動画だけ。</li>
+            <li><b>読めた語が増えない:</b> <code>s a t p i n</code> とCVCに戻る。</li>
+            <li><b>流し見になった:</b> プレイリスト固定、5〜10分で止める。</li>
+            <li><b>親が疲れた:</b> 絵本1ページか、音声2〜3分だけでOK。</li>
+          </ul>
+        </article>
+
+        <article class="tile pop coral">
+          <h3>🙅 やらないこと</h3>
+          <ul class="clean no">
+            <li>いきなり「読んで」と言う。</li>
+            <li>間違いを何度も直す（直すのは1回に1つ）。</li>
+            <li>親の発音だけを手本にする。</li>
+            <li>動画を流しっぱなしにする。</li>
+            <li>級・点数・他の子との比較を早く出す。</li>
+            <li>「勉強」にして英語をきらいにさせる。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="sec reveal" style="animation-delay:.2s">
+      <div class="sec-head">
+        <span class="ico" style="background:var(--grape)">🗓</span>
+        <h2>1週間のながれ</h2>
+      </div>
+      <div class="sched">
+        <table>
+          <thead>
+            <tr><th>曜日</th><th>立ち上げ期（最初の4〜8週）</th><th>定着期</th></tr>
+          </thead>
+          <tbody id="schedBody"></tbody>
+        </table>
+      </div>
+      <p class="note">週4〜5回でじゅうぶん。週7回を義務にしない。休む日があっても計画は崩れていません。</p>
+    </section>
+
+    <!-- START -->
+    <section class="sec reveal" style="animation-delay:.24s">
+      <div class="sec-head">
+        <span class="ico">🚀</span>
+        <h2>はじめかた</h2>
+      </div>
+      <div class="grid two">
+        <article class="tile pop sun">
+          <h3>① 3分チェック（テストにしない）</h3>
+          <ul class="clean">
+            <li>大文字・小文字を見分けられる？</li>
+            <li><code>a s t p i n</code> の音を真似できる？</li>
+            <li><code>cat</code> / <code>sun</code> を音つきで真似できる？</li>
+            <li>英語の動画をいやがらない？</li>
+          </ul>
+        </article>
+        <article class="tile pop sky">
+          <h3>② 結果でスタート地点を決める</h3>
+          <ul class="clean">
+            <li><b>音をほぼ知らない:</b> 単音から。ORT Stage 1は聞く＆指で追うだけ。</li>
+            <li><b>いくつか真似できる:</b> <code>s a t p i n</code> + CVC。ORT Stage 1〜1+。</li>
+            <li><b>CVCを数語読める:</b> ORT Stage 1+。少しだけ真似読み。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- LOG -->
+    <section class="sec reveal" style="animation-delay:.28s">
+      <div class="sec-head">
+        <span class="ico" style="background:var(--leaf)">📝</span>
+        <h2>週1回だけ記録</h2>
+      </div>
+      <article class="tile pop leaf">
+        <div class="chips">
+          <span class="chip g">やった回数</span>
+          <span class="chip g">嫌がり度 0〜3</span>
+          <span class="chip g">立ち上げ期: 聞けた・真似た語</span>
+          <span class="chip g">定着期: 読めた語</span>
+          <span class="chip g">親の担当日数・負担感 0〜3</span>
+        </div>
+        <p class="note">記録は細かくしない。「次の週を軽くするか・続けるか」を決めるためだけに使います。いちばん大事な指標は「英語をいやがっていないか」。</p>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span class="lock">🔒 名前・地域・学校・家庭事情はのせていない公開版です</span>
+      <p>Have fun! すこしずつ、たのしく、つづける。</p>
+    </footer>
+  </main>
+
+  <script>
+    const dayNames = ["日","月","火","水","木","金","土"];
+    const schedule = {
+      1: { startup:"歌・動画10分 + フォニックス5分 + ORTを聞いて指で追う5分", steady:"フォニックス5分 + ORT音読10分 + 動画5分", mat:"歌・動画 / フォニックス / ORT" },
+      2: { startup:"やさしい動画10分 + ORTを聞いて指で追う5分 + 好きな単語5分", steady:"興味動画10分 + ORT音読10分", mat:"やさしい動画 / ORT / 好きな単語" },
+      3: { startup:"歌・動画10分 + フォニックス5分 + ORTを聞く5分", steady:"フォニックス5分 + ORT音読10分 + 好きな単語5分", mat:"歌・動画 / フォニックス / ORT" },
+      4: { startup:"休み、または動画だけ", steady:"休み、または動画だけ", mat:"動画だけでもOK" },
+      5: { startup:"歌・動画10分 + フォニックス5分 + ORTを聞いて指で追う5分", steady:"フォニックス5分 + ORT音読10分 + 動画5分", mat:"歌・動画 / フォニックス / ORT" },
+      6: { startup:"好きなテーマの英語動画20分。速い動画は日本語補助", steady:"好きなテーマの英語動画20分。速い動画は日本語補助", mat:"興味テーマの動画" },
+      0: { startup:"英語絵本を聞くだけ、または休み", steady:"英語絵本1冊、または休み", mat:"絵本 / 音声" },
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const phStart = $("#phStart"), phSteady = $("#phSteady"), daySel = $("#day");
+    const phasePill = $("#phasePill"), todayTitle = $("#todayTitle"), todayPlan = $("#todayPlan");
+    const mTime = $("#mTime"), mMat = $("#mMat"), mParent = $("#mParent"), schedBody = $("#schedBody");
+
+    let phase = localStorage.getItem("ces.phase") || "startup";
+    if (localStorage.getItem("ces.day")) daySel.value = localStorage.getItem("ces.day");
+
+    function curDay() { return daySel.value === "auto" ? new Date().getDay() : Number(daySel.value); }
+
+    function setPhase(p) {
+      phase = p;
+      phStart.setAttribute("aria-pressed", String(p === "startup"));
+      phSteady.setAttribute("aria-pressed", String(p === "steady"));
+      localStorage.setItem("ces.phase", p);
+      render();
+    }
+
+    function render() {
+      const day = curDay();
+      const item = schedule[day];
+      const isStart = phase === "startup";
+      const plan = isStart ? item.startup : item.steady;
+      localStorage.setItem("ces.day", daySel.value);
+
+      phasePill.textContent = isStart ? "🌱 立ち上げ期" : "🌳 定着期";
+      todayTitle.textContent = `今日（${dayNames[day]}）やること`;
+      todayPlan.textContent = plan;
+      mTime.textContent = plan.includes("休み") ? "0〜5分でOK" : "約20分";
+      mMat.textContent = item.mat;
+      mParent.textContent = isStart ? "音源を流して指で追う。読ませなくてよい" : "音源に重ねて一緒に読み、本人は1語か1文だけ";
+
+      schedBody.innerHTML = "";
+      [1,2,3,4,5,6,0].forEach((k) => {
+        const tr = document.createElement("tr");
+        if (k === day) tr.classList.add("now");
+        tr.innerHTML = `<td>${dayNames[k]}</td><td>${schedule[k].startup}</td><td>${schedule[k].steady}</td>`;
+        schedBody.appendChild(tr);
+      });
+    }
+
+    phStart.addEventListener("click", () => setPhase("startup"));
+    phSteady.addEventListener("click", () => setPhase("steady"));
+    daySel.addEventListener("change", render);
+
+    /* ---- steps checklist (per day) ---- */
+    const stepEls = [...document.querySelectorAll(".step")];
+    const cheer = $("#cheer");
+    const todayKey = new Date().toISOString().slice(0,10);
+    let stepState = JSON.parse(localStorage.getItem("ces.steps") || "{}");
+    if (stepState.date !== todayKey) stepState = { date: todayKey, done: [false,false,false,false,false] };
+
+    function paintSteps() {
+      stepEls.forEach((el, i) => el.classList.toggle("done", !!stepState.done[i]));
+      if (stepState.done.every(Boolean)) cheer.textContent = "ぜんぶできた！ Yay! 🎉  スタンプをもらおう！";
+      else if (stepState.done.some(Boolean)) cheer.textContent = "いいちょうし！ Keep going! ✨";
+      else cheer.textContent = "";
+    }
+    stepEls.forEach((el, i) => el.addEventListener("click", () => {
+      stepState.done[i] = !stepState.done[i];
+      localStorage.setItem("ces.steps", JSON.stringify(stepState));
+      paintSteps();
+    }));
+
+    /* ---- weekly stamp board ---- */
+    const starsEl = $("#stars"), stampCount = $("#stampCount"), stampBtn = $("#stampBtn");
+    function weekKey() { const d = new Date(); const off = (d.getDay()+6)%7; d.setDate(d.getDate()-off); return d.toISOString().slice(0,10); }
+    let stamps = JSON.parse(localStorage.getItem("ces.stamps") || "{}");
+    if (stamps.week !== weekKey()) stamps = { week: weekKey(), count: 0 };
+
+    function paintStamps() {
+      stampCount.textContent = stamps.count;
+      starsEl.innerHTML = "";
+      for (let i = 0; i < 7; i++) {
+        const s = document.createElement("span");
+        s.className = "slot" + (i < stamps.count ? " on" : "");
+        s.textContent = "⭐";
+        starsEl.appendChild(s);
+      }
+    }
+    function confetti() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = stampBtn.getBoundingClientRect();
+      const icons = ["⭐","🎉","✨","🌈","💫"];
+      for (let i = 0; i < 12; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.textContent = icons[i % icons.length];
+        c.style.left = (r.left + r.width/2) + "px";
+        c.style.top = (r.top) + "px";
+        c.style.setProperty("--dx", (Math.random()*240-120) + "px");
+        c.style.setProperty("--dy", (-Math.random()*180-60) + "px");
+        c.style.setProperty("--rot", (Math.random()*360-180) + "deg");
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1000);
+      }
+    }
+    stampBtn.addEventListener("click", () => {
+      if (stamps.count < 7) stamps.count++;
+      localStorage.setItem("ces.stamps", JSON.stringify(stamps));
+      paintStamps();
+      confetti();
+      cheer.textContent = stamps.count >= 7 ? "今週コンプリート！ Amazing! 🏆" : "ナイス！ Good job! ⭐";
+    });
+
+    setPhase(phase);
+    paintSteps();
+    paintStamps();
+  </script>
+</body>
+</html>
